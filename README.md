@@ -1,18 +1,16 @@
 # מורשת שבזי
+אתר סטטי בעברית (RTL) ל-GitHub Pages.
 
-אתר סטטי בעברית (RTL), מותאם ל-GitHub Pages.
+## מבנה
+- `index.html` – האתר הציבורי הראשי.
+- `shabazi-plus/index.html` – אפליקציית שבזי+ עצמאית, נפתחת כאתר נפרד בתוך אותו פרויקט.
+- `content.json` – תוכן האתר.
+
+## שבזי+
+ממשק טלוויזיה עצמאי עם פתיח, מסך בית, ספריית YouTube מוטמעת ושידורים חיים הכוללים את רדיו שבזי.
+מקור הסרטונים: רשימת ההעלאות של ערוץ https://www.youtube.com/@shabazi (channel ID UCED-Gj4ue0UZpb-M0yRkVzQ; uploads playlist UUED-Gj4ue0UZpb-M0yRkVzQ).
+
+רדיו: https://stream.zeno.fm/fdvcya6ewqruv
 
 ## פרסום
-העלו את כל תוכן התיקייה לשורש המאגר של GitHub Pages.
-
-## עדכון תוכן
-- פרטי האתר והזמרים נמצאים בקובץ `content.json`.
-- רשימת כל סרטוני ערוץ מורשת שבזי מוטמעת ב-VOD באמצעות רשימת ההעלאות של הערוץ (Uploads playlist).
-- רדיו שבזי מופיע בלשונית **שידורים חיים**.
-- אין באתר אזור מנהל. שינויים בתוכן מבוצעים בקבצים ומועלים ל-GitHub.
-
-## ערוץ YouTube
-https://www.youtube.com/@shabazi
-
-## רדיו שבזי
-https://stream.zeno.fm/fdvcya6ewqruv
+העלו את כל הקבצים שבתיקייה לשורש המאגר GitHub Pages, תוך שמירה על תיקיית `shabazi-plus` ועל `assets`.
