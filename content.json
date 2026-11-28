@@ -1,0 +1,13 @@
+{
+  "siteName": "מורשת שבזי",
+  "channelUrl": "https://www.youtube.com/@shabazi",
+  "radioUrl": "https://stream.zeno.fm/fdvcya6ewqruv",
+  "videos": [],
+  "live": [],
+  "singers": [
+    {"name":"ציון גולן","bio":"מהקולות הבולטים והאהובים בשירה התימנית בישראל. לאורך עשרות שנות פעילותו חיבר בין מסורת השירה התימנית לבין קהלים ודורות חדשים.","image":"https://upload.wikimedia.org/wikipedia/commons/2/2e/%D7%A6%D7%99%D7%95%D7%9F_%D7%92%D7%95%D7%9C%D7%9F.jpg","youtube":"https://www.youtube.com/@TzionGolanOfficial"},
+    {"name":"אהרון עמרם","bio":"זמר, פייטן וחוקר מסורת, הנחשב לאחת הדמויות החשובות בשימור ובהפצת המוזיקה והפיוט של יהודי תימן בישראל.","image":"https://lastfm.freetls.fastly.net/i/u/ar0/1f2380bfc07248d6c8fca792ad3d93fb.jpg","youtube":"https://www.youtube.com/results?search_query=%D7%90%D7%94%D7%A8%D7%95%D7%9F+%D7%A2%D7%9E%D7%A8%D7%9D"},
+    {"name":"עפרה חזה","bio":"זמרת ישראלית בעלת קריירה בינלאומית, ששילבה ביצירתה השפעות תימניות והביאה את הצליל והמסורת לקהל ברחבי העולם.","image":"https://mobapi.kan.org.il/media/qgqghanm/%D7%A2%D7%95%D7%AA%D7%A7-%D7%A9%D7%9C-%D7%A2%D7%99%D7%A6%D7%95%D7%91-%D7%9C%D7%9C%D7%90-%D7%9B%D7%95%D7%AA%D7%A8%D7%AA.jpg","youtube":"https://www.youtube.com/results?search_query=%D7%A2%D7%A4%D7%A8%D7%94+%D7%97%D7%96%D7%94"},
+    {"name":"דקלון","bio":"מהזמרים המזוהים עם המוזיקה המזרחית והים־תיכונית בישראל, ששילב לאורך דרכו גם שירים ומסורות מהמרחב התימני.","image":"","youtube":"https://www.youtube.com/results?search_query=%D7%93%D7%A7%D7%9C%D7%95%D7%9F"}
+  ]
+}
