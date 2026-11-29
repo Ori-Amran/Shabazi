@@ -1,38 +1,299 @@
 <!doctype html>
 <html lang="he" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09090b">
-<title>שבזי+ | הבית של התרבות התימנית</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>שבזי+</title>
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#09090b;--panel:#18181b;--gold:#d8b56a;--muted:#a1a1aa;--white:#f8f7f4;--red:#e11d48}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,"Noto Sans Hebrew",sans-serif}button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.intro{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at center,#283246,#09090b 68%);display:grid;place-content:center;justify-items:center;transition:.7s}.intro.hide{opacity:0;visibility:hidden}.intro img{width:105px;height:105px;object-fit:contain;filter:drop-shadow(0 0 25px #d8b56a55)}.intro b{font-size:64px;margin:14px 0 0}.intro b span,.brand span{color:var(--gold)}.intro small{color:#c9b27d;letter-spacing:3px}.intro button{margin-top:25px;border:0;border-radius:4px;background:#f4f0e8;color:#111;padding:12px 28px;font-weight:bold}
-header{height:70px;position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;gap:36px;padding:0 4.5vw;background:linear-gradient(#08080bf5,#08080bd9);backdrop-filter:blur(14px);border-bottom:1px solid #ffffff0b}.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:24px;white-space:nowrap}.brand img{width:40px;height:40px;object-fit:contain}.nav{display:flex;align-items:center;gap:25px;color:#ddd;font-size:14px}.nav a{opacity:.78;transition:.2s}.nav a:hover,.nav a.active{opacity:1;color:var(--gold)}.tools{margin-right:auto;display:flex;align-items:center;gap:17px}.searchbox{display:flex;align-items:center;gap:8px;border:1px solid #ffffff35;background:#15151a;padding:8px 11px;border-radius:4px}.searchbox input{width:165px;background:none;border:0;outline:0;color:white}.back{font-size:12px;color:#bbb}
-main{padding-top:70px}.hero{min-height:570px;position:relative;display:flex;align-items:center;padding:80px 7vw 100px;overflow:hidden;background:linear-gradient(90deg,#09090b 0%,#09090be8 34%,#09090b55 100%),linear-gradient(0deg,#09090b 0%,transparent 48%),radial-gradient(ellipse at 78% 36%,#76603a 0%,#344153 22%,#171c28 48%,#09090b 78%)}.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 45%,#d8b56a24,transparent 32%);pointer-events:none}.hero-art{position:absolute;left:9%;top:10%;width:min(37vw,430px);height:min(37vw,430px);object-fit:contain;opacity:.84;filter:drop-shadow(0 20px 65px #000);mask-image:radial-gradient(ellipse,#000 42%,transparent 75%)}.hero-copy{max-width:620px;position:relative;z-index:2}.eyebrow{font-size:11px;color:var(--gold);letter-spacing:3px;font-weight:bold}.hero h1{font-size:clamp(46px,6.5vw,82px);line-height:1.02;letter-spacing:-2px;margin:18px 0}.hero h1 span{color:var(--gold)}.hero p{max-width:530px;color:#d4d4d8;font-size:17px;line-height:1.85}.hero-actions{display:flex;gap:12px;margin-top:28px}.btn{border:0;border-radius:4px;padding:13px 23px;font-weight:bold;display:inline-flex;align-items:center;gap:9px}.btn-light{background:#f4f0e8;color:#111}.btn-light:hover{background:var(--gold)}.btn-glass{background:#ffffff20;color:white;border:1px solid #ffffff35}.btn-glass:hover{background:#ffffff30}
-.content{padding:24px 4.5vw 55px}.category-nav{display:flex;gap:9px;flex-wrap:wrap;margin:4px 0 28px}.chip{border:1px solid #ffffff25;background:#17171b;color:#ddd;border-radius:30px;padding:9px 16px;font-size:13px}.chip.active,.chip:hover{background:var(--gold);border-color:var(--gold);color:#111}.shelf{margin:0 0 35px}.shelf-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.shelf h2{font-size:22px;margin:0}.shelf-head small{color:var(--muted)}.cards{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(205px,19vw);gap:13px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:thin;scrollbar-color:#555 transparent}.video-card{min-width:0;position:relative;cursor:pointer;transition:transform .22s}.video-card:hover{transform:scale(1.045);z-index:2}.thumb{aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:linear-gradient(135deg,#293244,#15151a);position:relative;border:1px solid #ffffff12}.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}.video-card:hover .thumb img{transform:scale(1.06)}.thumb:after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;background:#0000;color:white;font-size:32px;text-shadow:0 2px 15px #000;opacity:0;transition:.2s}.video-card:hover .thumb:after{opacity:1;background:#0003}.card-title{font-size:14px;font-weight:bold;line-height:1.45;margin:9px 2px 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.card-meta{font-size:11px;color:#a1a1aa;margin:0 2px}.loading,.empty{padding:38px 20px;text-align:center;color:#b5b5bd;background:#141419;border:1px solid #ffffff12;border-radius:8px}.spinner{display:inline-block;width:22px;height:22px;border:2px solid #ffffff30;border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite;vertical-align:middle;margin-left:10px}@keyframes spin{to{transform:rotate(360deg)}}
-.live-page{display:none;padding:125px 5vw 75px;min-height:90vh;background:radial-gradient(ellipse at 75% 0%,#26364a66,transparent 40%)}.live-page.show{display:block}.live-title{font-size:42px;margin:10px 0}.live-sub{color:#b8b8c0}.live-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;margin-top:30px}.live-card{background:linear-gradient(130deg,#1d293a,#13151c);border:1px solid #d8b56a44;border-radius:12px;padding:27px}.live-card h2{margin:0 0 8px;font-size:27px}.live-card p{color:#b8bdc8;line-height:1.7}.onair{color:#ff7373;font-size:11px;letter-spacing:1px;font-weight:bold}.onair:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#f44;margin-left:8px;box-shadow:0 0 12px #f44}.disc{width:92px;height:92px;float:left;border-radius:50%;background:radial-gradient(circle,#e6d09b 0 5%,#9b7438 6% 20%,#171b23 21% 25%,#c5a05b 26% 31%,#161a22 32%);animation:spin 12s linear infinite}.disc.paused{animation-play-state:paused}.track{clear:both;margin-top:24px;background:#090b10a8;border:1px solid #ffffff12;border-radius:7px;padding:15px}.track small{display:block;color:#aaa;margin-bottom:6px}.track strong{font-size:16px}.controls{display:flex;align-items:center;gap:14px;margin-top:17px}.play{width:48px;height:48px;border:0;border-radius:50%;background:var(--gold);font-size:19px}.controls input{accent-color:var(--gold);width:120px}.status{font-size:12px;color:#bbb}.yt-live{width:100%;aspect-ratio:16/9;border:0;border-radius:7px;background:#000}.modal{position:fixed;inset:0;z-index:80;background:#000e;display:none;align-items:center;justify-content:center;padding:4vw}.modal.open{display:flex}.modal-box{width:min(1050px,100%);background:#111116;border:1px solid #ffffff20;border-radius:9px;overflow:hidden;box-shadow:0 25px 100px #000}.modal-bar{display:flex;justify-content:space-between;align-items:center;padding:12px 17px}.modal-bar strong{max-width:85%;font-size:15px}.close{border:0;background:#ffffff18;color:white;border-radius:50%;width:34px;height:34px;font-size:20px}.modal iframe{width:100%;aspect-ratio:16/9;border:0;display:block}.footer{border-top:1px solid #ffffff12;padding:27px 4.5vw;color:#777e8b;font-size:12px;display:flex;justify-content:space-between}
-@media(max-width:800px){header{height:64px;padding:0 15px;gap:15px}.brand{font-size:19px}.brand img{width:34px;height:34px}.nav{gap:12px;font-size:12px}.back{display:none}.searchbox input{width:95px}.tools{gap:7px}main{padding-top:64px}.hero{min-height:530px;padding:55px 22px 85px}.hero-art{width:65vw;height:65vw;left:-15%;top:4%;opacity:.3}.hero h1{font-size:53px}.hero p{font-size:14px}.content{padding:20px 16px 40px}.cards{grid-auto-columns:68vw;gap:10px}.shelf h2{font-size:19px}.live-page{padding:100px 17px 50px}.live-grid{grid-template-columns:1fr}.live-title{font-size:34px}.footer{padding:23px 16px;gap:10px;flex-direction:column}}
-@media(max-width:420px){.nav{gap:8px}.nav a{font-size:11px}.searchbox{padding:7px}.searchbox input{width:68px}.brand{font-size:17px}.brand img{width:30px}}
-</style></head>
+:root{--red:#e50914;--gold:#f5c04a;--bg:#0a0a0a;--card:#181818;--mut:#b3b3b3}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:#fff;font-family:Heebo,Arial,sans-serif;overflow-x:hidden;min-height:100vh}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.wm{font-weight:900;letter-spacing:-.02em;background:linear-gradient(180deg,#ff3b3b,#b20710);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wm i{font-style:normal;background:linear-gradient(180deg,#ffe08a,#e0a21f);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* intro */
+#intro{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;overflow:hidden;cursor:pointer;transition:opacity .8s}
+#intro.out{opacity:0;pointer-events:none}
+#intro .mark{position:relative;font-size:clamp(5rem,26vw,15rem);line-height:1;animation:zoom 3.4s cubic-bezier(.2,.7,.2,1) forwards;filter:drop-shadow(0 0 40px rgba(229,9,20,.55))}
+#intro .logo{position:absolute;width:clamp(90px,16vw,170px);aspect-ratio:1;border-radius:50%;top:50%;left:50%;translate:-50% -50%;opacity:0;animation:logo 3.4s ease forwards;box-shadow:0 0 60px rgba(245,192,74,.6)}
+.beam{position:absolute;top:-20%;bottom:-20%;width:6vw;left:50%;background:linear-gradient(180deg,transparent,rgba(229,9,20,.9),transparent);filter:blur(14px);opacity:0;animation:beam 3.2s ease-out forwards}
+.skip{position:absolute;bottom:26px;color:#666;font-size:.9rem}
+@keyframes zoom{0%{transform:scale(.55);opacity:0;letter-spacing:.3em}25%{opacity:1}70%{transform:scale(1);opacity:1;letter-spacing:-.02em}100%{transform:scale(7);opacity:0}}
+@keyframes logo{0%,35%{opacity:0;scale:.4}55%,70%{opacity:1;scale:1}100%{opacity:0;scale:3}}
+@keyframes beam{0%{opacity:0;transform:translateX(var(--x)) scaleY(.2)}40%{opacity:1}100%{opacity:0;transform:translateX(var(--x)) scaleY(1.2)}}
+
+/* nav */
+nav{position:fixed;top:0;inset-inline:0;z-index:50;display:flex;align-items:center;gap:28px;padding:14px 4%;background:linear-gradient(180deg,rgba(0,0,0,.9),transparent);transition:background .3s}
+nav.solid{background:#0a0a0a}
+.brand{font-size:2rem;background-color:transparent;cursor:pointer}
+nav ul{display:flex;gap:20px;list-style:none;overflow-x:auto;scrollbar-width:none}
+nav li button{background:none;color:#e5e5e5;font-size:.95rem;padding:6px 2px;white-space:nowrap;transition:color .2s}
+nav li button:hover{color:var(--mut)}
+nav li button.on{font-weight:700;color:#fff}
+.me{margin-inline-start:auto;width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #fff3}
+
+/* views */
+.view{display:none}.view.on{display:block}
+.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;padding:0 4% 9vh;background:radial-gradient(ellipse at 75% 20%,#5a0a10 0,#1a0407 45%,#0a0a0a 80%);overflow:hidden}
+.hero .bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.55;transition:opacity 1s}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 2%,transparent 55%),linear-gradient(270deg,rgba(10,10,10,.85) 0,transparent 65%)}
+.hero .big{position:absolute;inset-inline-start:6%;top:16%;width:min(38vw,380px);aspect-ratio:1;border-radius:50%;opacity:.9;box-shadow:0 0 120px rgba(229,9,20,.45);animation:float 7s ease-in-out infinite;z-index:1}
+@keyframes float{50%{translate:0 -14px}}
+.hero .txt{position:relative;z-index:2;max-width:560px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.9rem;color:var(--gold);margin-bottom:10px}
+.hero h1{font-size:clamp(3rem,9vw,6.4rem);line-height:1;margin-bottom:14px}
+.hero p{font-size:clamp(1rem,1.9vw,1.3rem);color:#ddd;margin-bottom:22px;text-shadow:0 2px 8px #000}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.b{padding:11px 26px;border-radius:6px;font-weight:700;font-size:1.05rem;display:inline-flex;gap:10px;align-items:center;transition:transform .15s,background .2s}
+.b:active{transform:scale(.97)}
+.b.w{background:#fff;color:#000}.b.w:hover{background:#ddd}
+.b.g{background:rgba(109,109,110,.7)}.b.g:hover{background:rgba(109,109,110,.45)}
+.rows{position:relative;z-index:3;margin-top:-9vh;padding-bottom:60px}
+.row{margin:0 0 34px}
+.row h2{font-size:1.25rem;font-weight:700;padding:0 4%;margin-bottom:10px}
+.track{display:flex;gap:8px;overflow-x:auto;padding:6px 4% 24px;scroll-snap-type:x proximity;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.card{flex:0 0 clamp(200px,22vw,300px);aspect-ratio:16/9;border-radius:6px;overflow:hidden;position:relative;background:var(--card);scroll-snap-align:start;transition:transform .25s,box-shadow .25s;cursor:pointer;text-align:start}
+.card:hover,.card:focus-visible{transform:scale(1.12);z-index:5;box-shadow:0 14px 34px #000}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.card .t{position:absolute;inset-inline:0;bottom:0;padding:26px 10px 8px;font-size:.85rem;font-weight:700;background:linear-gradient(0deg,#000e,transparent);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cat{flex-basis:clamp(210px,24vw,320px);display:grid;place-content:center;gap:6px;text-align:center;padding:14px;color:#fff;border:0}
+.cat b{font-size:1.35rem}.cat span{font-size:.85rem;opacity:.85}
+.c0{background:linear-gradient(135deg,#b20710,#3b0509)}.c1{background:linear-gradient(135deg,#c97a10,#4a2a05)}.c2{background:linear-gradient(135deg,#6b1fa8,#1d0a33)}.c3{background:linear-gradient(135deg,#0f6b7a,#05222a)}
+.cat::before{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:var(--logo) center/cover;opacity:.12;inset-inline-end:-18%;bottom:-30%}
+
+/* live */
+.page{padding:110px 4% 60px;max-width:1300px;margin:auto}
+.page h1{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:6px}
+.page .sub{color:var(--mut);margin-bottom:26px}
+.radio{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;padding:28px;border-radius:14px;background:linear-gradient(135deg,#2a060a,#120305 60%,#181818);border:1px solid #ffffff14;margin-bottom:40px}
+.disc{width:150px;aspect-ratio:1;border-radius:50%;background:var(--logo) center/cover;border:4px solid #000;box-shadow:0 0 0 3px #e5091466,0 0 50px #e5091455;animation:spin 8s linear infinite;animation-play-state:paused}
+.radio.play .disc{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+.live{display:inline-flex;align-items:center;gap:8px;font-weight:700;background:var(--red);padding:3px 12px;border-radius:4px;font-size:.85rem}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.2}}
+.radio h2{font-size:1.9rem;margin:10px 0 4px}
+.eq{display:flex;gap:3px;align-items:flex-end;height:46px;margin:14px 0}
+.eq i{flex:1;max-width:7px;height:6px;background:linear-gradient(0deg,var(--red),var(--gold));border-radius:2px}
+.radio.play .eq i{animation:eq 1s ease-in-out infinite alternate}
+@keyframes eq{to{height:100%}}
+.ctl{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.pp{width:58px;height:58px;border-radius:50%;background:#fff;color:#000;font-size:1.4rem;display:grid;place-items:center;transition:transform .15s}
+.pp:hover{transform:scale(1.08)}
+input[type=range]{accent-color:var(--red);width:140px}
+#st{color:var(--mut);font-size:.9rem}
+.frame{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;box-shadow:0 20px 60px #000a;margin-bottom:34px}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+h3.sec{font-size:1.3rem;margin:34px 0 14px}
+
+/* modal */
+#modal{position:fixed;inset:0;z-index:80;background:#000d;display:none;place-items:center;padding:4%}
+#modal.on{display:grid}
+#modal .box{position:relative;width:min(1100px,100%);aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;box-shadow:0 30px 80px #000}
+#modal iframe{width:100%;height:100%;border:0}
+#x{position:absolute;top:-46px;inset-inline-end:0;background:none;font-size:2rem;line-height:1}
+
+footer{text-align:center;color:#666;font-size:.85rem;padding:30px 4% 50px;border-top:1px solid #ffffff10}
+footer a{color:#999}
+@media(max-width:700px){nav{gap:12px;flex-wrap:wrap}.brand{font-size:1.6rem}.radio{grid-template-columns:1fr;text-align:center;justify-items:center}.ctl{justify-content:center}.hero .big{opacity:.35;top:10%}.eq{width:100%}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto}}
+</style>
+</head>
 <body>
-<div class="intro" id="intro"><img src="../assets/logo.png" alt="מורשת שבזי"><small>מורשת שבזי מציגה</small><b>שבזי <span>+</span></b><button id="enter">כניסה לשבזי+</button></div>
-<header><a class="brand" href="#home"><img src="../assets/logo.png" alt=""><b>שבזי <span>+</span></b></a><nav class="nav"><a href="#home" class="active" data-page="home">ראשי</a><a href="#catalog" data-page="catalog">סרטים ותוכניות</a><a href="#live" data-page="live">שידורים חיים</a></nav><div class="tools"><label class="searchbox">⌕ <input id="search" placeholder="חיפוש" aria-label="חיפוש סרטונים"></label><a class="back" href="../">מורשת שבזי ↗</a></div></header>
-<main id="home"><section class="hero"><div class="hero-copy"><div class="eyebrow">SHABAZI+ · ORIGINAL CULTURE</div><h1>המורשת שלנו.<br><span>הסיפור שלא נגמר.</span></h1><p>הבית הדיגיטלי למוזיקה, פיוט, הופעות וסיפורים מתרבות יהדות תימן. כל התכנים מהערוץ הרשמי של מורשת שבזי — בחוויית צפייה אחת.</p><div class="hero-actions"><button class="btn btn-light" id="featuredPlay">▶　לצפייה בתכנים</button><button class="btn btn-glass" id="heroLive">◉　שידורים חיים</button></div></div><img class="hero-art" src="../assets/logo.png" alt=""></section><section class="content" id="catalog"><div class="category-nav" id="chips"><button class="chip active" data-filter="all">הכול</button><button class="chip" data-filter="music">מוזיקה ופיוט</button><button class="chip" data-filter="shows">הופעות</button><button class="chip" data-filter="heritage">מורשת ומסורת</button><button class="chip" data-filter="shorts">סרטונים קצרים</button></div><div id="catalogue"><div class="loading"><span class="spinner"></span>טוען את התכנים האחרונים מערוץ מורשת שבזי…</div></div></section></main>
-<section class="live-page" id="livePage"><div class="eyebrow">LIVE · SHABAZI+</div><h1 class="live-title">שידורים חיים</h1><p class="live-sub">ממשיכים להיות מחוברים למוזיקה, לפיוט ולתוכן של מורשת שבזי.</p><div class="live-grid"><article class="live-card"><div class="onair">רדיו שבזי · שידור חי</div><div class="disc paused" id="disc"></div><h2>רדיו שבזי</h2><p>הבית של המוזיקה והתרבות התימנית. האזינו לשידור החי מכל מקום.</p><div class="track"><small>מה מתנגן עכשיו</small><strong id="trackTitle">רדיו שבזי משדר עכשיו</strong><p id="trackArtist" style="margin:5px 0 0;font-size:12px">פרטי השיר אינם זמינים כרגע מהתחנה</p></div><div class="controls"><button class="play" id="radioPlay">▶</button><span class="status" id="radioStatus">מוכן להאזנה</span><span style="margin-right:auto;font-size:12px;color:#aaa">עוצמה</span><input id="volume" type="range" min="0" max="1" step=".05" value=".8"></div><audio id="audio" preload="none" src="https://stream.zeno.fm/fdvcya6ewqruv"></audio></article><article class="live-card"><div class="onair">ערוץ YouTube הרשמי</div><h2>שידורי וידאו חיים</h2><p>שידורים חיים וארכיוני שידורים מערוץ מורשת שבזי, כאשר זמינים בערוץ.</p><iframe class="yt-live" title="שידורי YouTube של מורשת שבזי" src="https://www.youtube-nocookie.com/embed/videoseries?list=UULVED-Gj4ue0UZpb-M0yRkVzQ&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe><a href="https://www.youtube.com/@shabazi/streams" target="_blank" rel="noopener" class="btn btn-glass" style="margin-top:13px">לכל השידורים בערוץ ↗</a></article></div></section>
-<footer class="footer"><span>© מורשת שבזי · שבזי+ – הבית הדיגיטלי לתרבות יהדות תימן</span><a href="../">חזרה לאתר מורשת שבזי</a></footer>
-<div class="modal" id="modal"><div class="modal-box"><div class="modal-bar"><strong id="modalTitle">צפייה</strong><button class="close" id="close">×</button></div><iframe id="videoFrame" title="נגן וידאו" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></div>
+
+<div id="intro" role="presentation">
+  <div class="beam" style="--x:-30vw;animation-delay:.2s"></div>
+  <div class="beam" style="--x:-8vw;animation-delay:.4s"></div>
+  <div class="beam" style="--x:14vw;animation-delay:.3s"></div>
+  <div class="beam" style="--x:32vw;animation-delay:.5s"></div>
+  <div class="mark wm">שבזי<i>+</i></div>
+  <img class="logo" id="introLogo" alt="" onerror="this.remove()">
+  <span class="skip">לחצו כדי לדלג</span>
+</div>
+
+<nav id="nav">
+  <div class="brand wm" data-go="home" role="link" tabindex="0">שבזי<i>+</i></div>
+  <ul>
+    <li><button class="on" data-go="home">בית</button></li>
+    <li><button data-go="live">שידורים חיים</button></li>
+    <li><button data-go="replays">שידורים חוזרים</button></li>
+    <li><button data-go="videos">סרטונים</button></li>
+  </ul>
+  <img class="me" id="meLogo" alt="מורשת שבזי" onerror="this.remove()">
+</nav>
+
+<main>
+<section class="view on" id="home">
+  <div class="hero">
+    <div class="bg" id="heroBg"></div>
+    <img class="big" id="heroLogo" alt="" onerror="this.remove()">
+    <div class="txt">
+      <div class="badge">מורשת שבזי</div>
+      <h1 class="wm">שבזי<i>+</i></h1>
+      <p>המוזיקה התימנית, הרצאות ושידורים חיים. הכול במקום אחד, 24 שעות ביממה.</p>
+      <div class="btns">
+        <button class="b w" id="heroPlay">▶ נגן עכשיו</button>
+        <button class="b g" data-go="live">● רדיו שבזי בשידור חי</button>
+      </div>
+    </div>
+  </div>
+  <div class="rows" id="rows"></div>
+</section>
+
+<section class="view" id="live">
+  <div class="page">
+    <h1>שידורים חיים</h1>
+    <p class="sub">הקשיבו לרדיו שבזי, או צפו בשידור החי בערוץ.</p>
+    <div class="radio" id="radio">
+      <div class="disc"></div>
+      <div>
+        <span class="live">שידור חי</span>
+        <h2>רדיו שבזי</h2>
+        <div class="eq" id="eq"></div>
+        <div class="ctl">
+          <button class="pp" id="pp" aria-label="נגן או השהה">▶</button>
+          <label>🔊 <input type="range" id="vol" min="0" max="1" step=".05" value=".9" aria-label="עוצמת קול"></label>
+          <span id="st">לחצו על הכפתור כדי להאזין</span>
+        </div>
+      </div>
+    </div>
+    <h3 class="sec">שידור וידאו חי</h3>
+    <div class="frame"><iframe id="liveFrame" title="שידור חי" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+  </div>
+</section>
+
+<section class="view" id="replays">
+  <div class="page">
+    <h1>שידורים חוזרים</h1>
+    <p class="sub">כל השידורים החיים של הערוץ, לצפייה בכל זמן.</p>
+    <div class="frame"><iframe data-lazy="list:LV" title="שידורים חוזרים" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+  </div>
+</section>
+
+<section class="view" id="videos">
+  <div class="page">
+    <h1>סרטונים</h1>
+    <p class="sub">שירים, הרצאות ותוכניות מהערוץ.</p>
+    <div class="frame"><iframe data-lazy="list:LF" title="סרטונים" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+  </div>
+</section>
+</main>
+
+<footer>שבזי+ הוא אתר צפייה בתכנים מערוץ <a href="https://www.youtube.com/@shabazi" target="_blank" rel="noopener">מורשת שבזי</a> ביוטיוב. כל הזכויות שמורות לבעליהן.</footer>
+
+<div id="modal" role="dialog" aria-modal="true" aria-label="נגן">
+  <div class="box"><button id="x" aria-label="סגור">×</button><iframe id="mf" title="נגן" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+</div>
+
+<audio id="au" preload="none"></audio>
+
 <script>
-(()=>{const $=id=>document.getElementById(id);const channel='UCED-Gj4ue0UZpb-M0yRkVzQ';let videos=[],filter='all';const feed=`https://www.youtube.com/feeds/videos.xml?channel_id=${channel}`;const proxy='https://proxy.cors.dev/';
-$('enter').onclick=()=>$('intro').classList.add('hide');setTimeout(()=>$('intro').classList.add('hide'),4200);
-function page(name){document.querySelectorAll('[data-page]').forEach(a=>a.classList.toggle('active',a.dataset.page===name));$('home').style.display=name==='live'?'none':'block';$('livePage').classList.toggle('show',name==='live');if(name==='catalog')$('catalog').scrollIntoView({behavior:'smooth'});else if(name==='live')window.scrollTo({top:0,behavior:'smooth'});else window.scrollTo({top:0,behavior:'smooth'});}
-document.querySelectorAll('[data-page]').forEach(a=>a.onclick=e=>{e.preventDefault();page(a.dataset.page)});$('heroLive').onclick=() => page('live');$('featuredPlay').onclick=()=>{page('catalog');$('catalog').scrollIntoView({behavior:'smooth'})};
-function category(v){const t=v.title.toLowerCase();if(/shorts|#short|קצר|רילס/.test(t)||v.link.includes('/shorts/'))return'shorts';if(/פיוט|שירה|שיר|מוזיקה|זמר|תימני|תימנית|שירי|לחן|קול/.test(t))return'music';if(/הופעה|מופע|קונצרט|פסטיבל|במה|אירוע|חי\s*\|/.test(t))return'shows';if(/מורשת|מסורת|תימן|יהדות|סיפור|מנהג|חג|היסטוריה|רב|קהילה/.test(t))return'heritage';return'other'}
-const labels={music:'מוזיקה ופיוט',shows:'הופעות ומופעים',heritage:'מורשת ומסורת',shorts:'סרטונים קצרים',other:'עוד ממורשת שבזי'};
-function card(v){return `<article class="video-card" data-video="${v.id}"><div class="thumb"><img src="${v.thumb}" alt="" loading="lazy" onerror="this.style.display='none'"></div><div class="card-title">${escapeHtml(v.title)}</div><div class="card-meta">מורשת שבזי · ${new Date(v.date).toLocaleDateString('he-IL')}</div></article>`}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function render(){const q=$('search').value.trim().toLowerCase();let list=videos.filter(v=>(filter==='all'||category(v)===filter)&&(!q||v.title.toLowerCase().includes(q)));let groups=filter==='all'?['music','shows','heritage','shorts','other']: [filter];let html='';if(!videos.length){html='<div class="empty">לא הצלחנו לטעון כרגע את רשימת הסרטונים. אפשר לפתוח את הערוץ הרשמי ישירות: <a style="color:var(--gold)" href="https://www.youtube.com/@shabazi" target="_blank" rel="noopener">YouTube ↗</a></div>'}else if(q){html=`<section class="shelf"><div class="shelf-head"><h2>תוצאות חיפוש</h2><small>${list.length} סרטונים</small></div><div class="cards">${list.length?list.map(card).join(''):'<div class="empty">לא נמצאו תוצאות לחיפוש הזה</div>'}</div></section>`}else{for(const g of groups){const items=list.filter(v=>category(v)===g);if(items.length)html+=`<section class="shelf"><div class="shelf-head"><h2>${g==='music'?'♫ ':g==='shows'?'✦ ':g==='heritage'?'◈ ':''}${labels[g]}</h2><small>${items.length} סרטונים</small></div><div class="cards">${items.map(card).join('')}</div></section>`}if(filter==='all')html=`<section class="shelf"><div class="shelf-head"><h2>נוספו לאחרונה</h2><small>מהערוץ הרשמי · עדכונים אחרונים</small></div><div class="cards">${videos.map(card).join('')}</div></section>`+html;if(!html)html='<div class="empty">אין כרגע סרטונים בקטגוריה הזו. בחרו קטגוריה אחרת.</div>'}$('catalogue').innerHTML=html;document.querySelectorAll('[data-video]').forEach(el=>el.onclick=()=>playVideo(el.dataset.video));}
-function playVideo(id){const v=videos.find(x=>x.id===id);if(!v)return;$('modalTitle').textContent=v.title;$('videoFrame').src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`; $('modal').classList.add('open')}$('close').onclick=closeModal;$('modal').onclick=e=>{if(e.target===$('modal'))closeModal()};function closeModal(){$('modal').classList.remove('open');$('videoFrame').src=''}document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
-$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=b.dataset.filter;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x===b));render()});$('search').addEventListener('input',render);
-async function loadFeed(){try{const res=await fetch(proxy+feed,{cache:'no-store'});if(!res.ok)throw Error('feed');const xml=new DOMParser().parseFromString(await res.text(),'text/xml');videos=[...xml.querySelectorAll('entry')].map(e=>{const id=e.getElementsByTagNameNS('*','videoId')[0]?.textContent||e.querySelector('id')?.textContent?.split(':').pop();const title=e.querySelector('title')?.textContent||'סרטון';const link=e.querySelector('link[rel="alternate"]')?.getAttribute('href')||`https://www.youtube.com/watch?v=${id}`;const thumb=e.getElementsByTagNameNS('*','thumbnail')[0]?.getAttribute('url')||`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;const date=e.querySelector('published')?.textContent||'';return{id,title,link,thumb,date}}).filter(v=>v.id);if(!videos.length)throw Error('empty');render()}catch(e){$('catalogue').innerHTML='<div class="empty">לא הצלחנו לטעון כרגע את קטלוג הסרטונים. ייתכן ששירות הגישה לעדכוני YouTube אינו זמין זמנית. <br><br><a style="color:var(--gold)" href="https://www.youtube.com/@shabazi" target="_blank" rel="noopener">פתיחת ערוץ מורשת שבזי ב־YouTube ↗</a></div>'}}
-loadFeed();
-const audio=$('audio');audio.volume=.8;$('radioPlay').onclick=async()=>{if(!audio.paused){audio.pause();return}try{await audio.play()}catch(e){$('radioStatus').textContent='לא ניתן להתחבר כרגע – נסו שוב'}};$('volume').oninput=e=>audio.volume=+e.target.value;audio.onplaying=()=>{$('radioPlay').textContent='Ⅱ';$('radioStatus').textContent='משמיע עכשיו';$('disc').classList.remove('paused')};audio.onpause=()=>{$('radioPlay').textContent='▶';$('radioStatus').textContent='מושהה';$('disc').classList.add('paused')};audio.onerror=()=>{$('radioStatus').textContent='הזרם אינו זמין כרגע'};
-})();
-</script></body></html>
+/* ===== הגדרות ===== */
+const CFG = {
+  CHANNEL_ID: 'UCI7tTjHT93HbkNv7eRDb4Yw',
+  RADIO: 'https://stream.zeno.fm/fdvcya6ewqruv',
+  LOGO: 'https://yt3.googleusercontent.com/ytc/AIdro_kMOjDOVd9Y4gOisagCqQKD3__RgGkCb7FoIxW5lFgXxg=s800-c-k-c0x00ffffff-no-rj',
+  API_KEY: '' // אופציונלי: מפתח YouTube Data API v3. עם מפתח מתקבלות שורות עשירות, כולל שידורים חוזרים
+};
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const base = CFG.CHANNEL_ID.slice(2);
+const LIST = {ALL:'UU'+base, LF:'UULF'+base, LV:'UULV'+base, SH:'UUSH'+base};
+const embed = o => 'https://www.youtube.com/embed/' + (o.v ? o.v + '?' : 'videoseries?list=' + o.list + '&') + 'autoplay=' + (o.auto?1:0) + '&rel=0';
+
+/* לוגו */
+document.documentElement.style.setProperty('--logo', `url("${CFG.LOGO}")`);
+['introLogo','meLogo','heroLogo'].forEach(id => $('#'+id).src = CFG.LOGO);
+
+/* פתיח */
+const intro = $('#intro');
+const endIntro = () => { intro.classList.add('out'); setTimeout(() => intro.remove(), 900); sessionStorage.setItem('sh', 1); };
+if (sessionStorage.getItem('sh')) intro.remove(); else { setTimeout(endIntro, 3400); intro.onclick = endIntro; }
+
+/* ניווט */
+function go(name){
+  $$('.view').forEach(v => v.classList.toggle('on', v.id === name));
+  $$('nav li button').forEach(b => b.classList.toggle('on', b.dataset.go === name));
+  $$('#'+name+' iframe[data-lazy]').forEach(f => { if(!f.src) f.src = embed({list: LIST[f.dataset.lazy.split(':')[1]]}); });
+  if (name === 'live' && !$('#liveFrame').src) $('#liveFrame').src = 'https://www.youtube.com/embed/live_stream?channel=' + CFG.CHANNEL_ID;
+  if (name !== 'live' && !$('#au').paused) {} /* הרדיו ממשיך בנגינה ברקע */
+  scrollTo(0,0); history.replaceState(null,'','#'+name);
+}
+document.addEventListener('click', e => { const t = e.target.closest('[data-go]'); if (t) go(t.dataset.go); });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset.go) go(e.target.dataset.go); if (e.key === 'Escape') closeM(); });
+addEventListener('scroll', () => $('#nav').classList.toggle('solid', scrollY > 30), {passive:true});
+
+/* נגן קופץ */
+function openM(o){ $('#mf').src = embed({...o, auto:1}); $('#modal').classList.add('on'); if(!$('#au').paused) toggleRadio(); }
+function closeM(){ $('#modal').classList.remove('on'); $('#mf').src = ''; }
+$('#x').onclick = closeM;
+$('#modal').onclick = e => { if (e.target.id === 'modal') closeM(); };
+
+/* שורות */
+function row(title, content){
+  const s = document.createElement('div'); s.className = 'row';
+  s.innerHTML = `<h2>${title}</h2><div class="track"></div>`;
+  content.forEach(c => s.lastChild.append(c)); $('#rows').append(s);
+}
+function vcard(v){
+  const b = document.createElement('button'); b.className = 'card';
+  b.innerHTML = `<img loading="lazy" alt=""><span class="t"></span>`;
+  b.firstChild.src = v.thumb || `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
+  b.lastChild.textContent = v.title; b.onclick = () => openM({v: v.id}); return b;
+}
+function cats(){
+  const items = [['סרטונים והרצאות','LF','כל הסרטונים'],['שידורים חוזרים','LV','שידורים חיים שהסתיימו'],['קצרים','SH','סרטונים קצרים'],['כל ההעלאות','ALL','מהחדש לישן']];
+  return items.map((c,i) => { const b = document.createElement('button'); b.className = 'card cat c'+i;
+    b.innerHTML = `<b>${c[0]}</b><span>${c[2]}</span>`; b.onclick = () => openM({list: LIST[c[1]]}); return b; });
+}
+
+/* טעינת תכנים */
+async function api(list){
+  const r = await fetch(`https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=24&playlistId=${list}&key=${CFG.API_KEY}`);
+  const j = await r.json();
+  return (j.items||[]).filter(i => i.snippet.thumbnails).map(i => ({id:i.snippet.resourceId.videoId, title:i.snippet.title, thumb:(i.snippet.thumbnails.high||i.snippet.thumbnails.medium||{}).url}));
+}
+async function rss(){
+  const u = encodeURIComponent('https://www.youtube.com/feeds/videos.xml?channel_id=' + CFG.CHANNEL_ID);
+  const r = await fetch('https://api.allorigins.win/raw?url=' + u); const x = new DOMParser().parseFromString(await r.text(), 'text/xml');
+  return [...x.querySelectorAll('entry')].map(e => ({id:e.getElementsByTagName('yt:videoId')[0].textContent, title:e.getElementsByTagName('title')[0].textContent}));
+}
+async function init(){
+  let latest = [], lives = [];
+  try {
+    if (CFG.API_KEY) [latest, lives] = await Promise.all([api(LIST.LF), api(LIST.LV)]); else latest = await rss();
+  } catch(e) {}
+  if (latest.length) {
+    row('חדש בערוץ', latest.map(vcard));
+    $('#heroBg').style.backgroundImage = `url(https://i.ytimg.com/vi/${latest[0].id}/maxresdefault.jpg)`;
+    $('#heroPlay').onclick = () => openM({v: latest[0].id});
+    $('.hero .big').style.opacity = .0;
+  } else $('#heroPlay').onclick = () => openM({list: LIST.ALL});
+  if (lives.length) row('שידורים חיים חוזרים', lives.map(vcard));
+  row('קטגוריות', cats());
+}
+init();
+
+/* רדיו */
+const au = $('#au'), radio = $('#radio'), st = $('#st');
+$('#eq').innerHTML = Array.from({length:32}, () => `<i style="animation-delay:-${(Math.random()*1).toFixed(2)}s;animation-duration:${(.5+Math.random()*.8).toFixed(2)}s"></i>`).join('');
+function toggleRadio(){
+  if (au.paused) { au.src = CFG.RADIO; au.volume = $('#vol').value; st.textContent = 'מתחבר...'; au.play().catch(() => st.textContent = 'לא ניתן לנגן כרגע. נסו שוב'); }
+  else { au.pause(); au.removeAttribute('src'); au.load(); }
+}
+$('#pp').onclick = toggleRadio;
+au.onplaying = () => { radio.classList.add('play'); $('#pp').textContent = '❚❚'; st.textContent = 'מאזינים לרדיו שבזי'; };
+au.onpause = () => { radio.classList.remove('play'); $('#pp').textContent = '▶'; st.textContent = 'הרדיו מושהה'; };
+au.onerror = () => { if (au.getAttribute('src')) st.textContent = 'שגיאה בחיבור לשידור'; };
+$('#vol').oninput = e => au.volume = e.target.value;
+
+if (location.hash && $(location.hash)) go(location.hash.slice(1));
+</script>
+</body>
+</html>
