@@ -267,7 +267,14 @@ async function apiItems(list){
     return (j.items||[]).filter(i => i.snippet.thumbnails && i.snippet.title !== 'Private video' && i.snippet.title !== 'Deleted video')
       .map(i => ({id:i.snippet.resourceId.videoId, title:i.snippet.title, desc:i.snippet.description})); } catch(e) { return []; }
 }
+async function fromFile(){
+  try { const r = await fetch('data.json?_=' + Math.floor(Date.now()/6e4)); if (!r.ok) return false;
+    const j = await r.json(); const pl = (j.playlists||[]).filter(p => p.items && p.items.length);
+    if (!(j.videos||[]).length && !(j.streams||[]).length && !pl.length) return false;
+    DATA.LF = j.videos||[]; DATA.LV = j.streams||[]; DATA.rows = pl; render(); return true; } catch(e) { return false; }
+}
 async function load(){
+  if (await fromFile()) return;
   const K = !!CFG.API_KEY, get = K ? apiItems : rss;
   let lists = CFG.PLAYLISTS.map(p => ({...p}));
   if (K) { try { const j = await (await fetch(`https://www.googleapis.com/youtube/v3/playlists?part=snippet&maxResults=50&channelId=${CFG.CHANNEL_ID}&key=${CFG.API_KEY}`)).json();
