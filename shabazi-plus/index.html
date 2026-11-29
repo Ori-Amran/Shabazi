@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#141414">
 <link rel="icon" href="https://yt3.googleusercontent.com/ytc/AIdro_kMOjDOVd9Y4gOisagCqQKD3__RgGkCb7FoIxW5lFgXxg=s64-c-k-c0x00ffffff-no-rj">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://i.ytimg.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--red:#e50914;--bg:#141414;--mut:#a3a3a3;--pad:4%}
@@ -206,6 +207,7 @@ const CFG = {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const base = CFG.CHANNEL_ID.slice(2);
 const L = {ALL:'UU'+base, LF:'UULF'+base, LV:'UULV'+base};
+const mq = id => `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
 const thumb = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 const g = (e,t) => (e.getElementsByTagName(t)[0]||{}).textContent||'';
 const DATA = {LF:[], LV:[], rows:[]};
@@ -240,13 +242,13 @@ $('#x').onclick = closeM; $('#modal').onclick = e => { if (e.target.id === 'moda
 /* כרטיסים ושורות */
 function card(v){
   const b = document.createElement('button'); b.className = 'card';
-  b.innerHTML = '<img loading="lazy" alt=""><span class="pl"><span>▶</span></span><span class="t"></span>';
-  b.firstChild.src = v.thumb || thumb(v.id); b.lastChild.textContent = v.title; b.onclick = () => openM(v); return b;
+  b.innerHTML = '<img loading="lazy" decoding="async" alt=""><span class="pl"><span>▶</span></span><span class="t"></span>';
+  b.firstChild.src = mq(v.id); b.lastChild.textContent = v.title; b.onclick = () => openM(v); return b;
 }
 function row(title, items){
   const s = document.createElement('div'); s.className = 'row';
   s.innerHTML = `<h2></h2><button class="arr r" aria-label="הקודם">›</button><button class="arr l" aria-label="הבא">‹</button><div class="track"></div>`;
-  s.firstChild.textContent = title; const t = s.lastChild; items.forEach(v => t.append(card(v)));
+  s.firstChild.textContent = title; const t = s.lastChild; items.slice(0,24).forEach(v => t.append(card(v)));
   s.querySelector('.r').onclick = () => t.scrollBy(t.clientWidth*.8, 0);
   s.querySelector('.l').onclick = () => t.scrollBy(-t.clientWidth*.8, 0);
   return s;
@@ -255,12 +257,12 @@ function row(title, items){
 /* שליפת נתונים */
 async function rss(list){
   const u = encodeURIComponent('https://www.youtube.com/feeds/videos.xml?playlist_id=' + list + '&_=' + Math.floor(Date.now()/6e4));
-  for (const p of ['https://api.allorigins.win/raw?url=','https://corsproxy.io/?']) {
-    try { const r = await fetch(p+u); if (!r.ok) continue;
+  const one = async p => { const c = new AbortController(), t = setTimeout(() => c.abort(), 7000);
+    try { const r = await fetch(p+u, {signal:c.signal}); if (!r.ok) throw 0;
       const x = new DOMParser().parseFromString(await r.text(), 'text/xml');
       const a = [...x.querySelectorAll('entry')].map(e => ({id:g(e,'yt:videoId'), title:g(e,'title'), desc:g(e,'media:description')})).filter(v => v.id);
-      if (a.length) return a; } catch(e) {}
-  } return [];
+      if (!a.length) throw 0; return a; } finally { clearTimeout(t); } };
+  try { return await Promise.any(['https://api.allorigins.win/raw?url=','https://corsproxy.io/?'].map(one)); } catch(e) { return []; }
 }
 async function apiItems(list){
   try { const j = await (await fetch(`https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=30&playlistId=${list}&key=${CFG.API_KEY}`)).json();
@@ -286,6 +288,9 @@ async function load(){
   DATA.LF = lf; DATA.LV = lv; DATA.rows = rows; render();
 }
 function render(){
+  const sig = JSON.stringify([DATA.LF.map(v => v.id), DATA.LV.map(v => v.id), DATA.rows.map(r => r.items.map(v => v.id))]);
+  if (sig === window._sig) return; window._sig = sig;
+  try { localStorage.setItem('shdata', JSON.stringify({LF:DATA.LF.slice(0,40), LV:DATA.LV.slice(0,40), rows:DATA.rows.map(r => ({title:r.title, items:r.items.slice(0,24)}))})); } catch(e) {}
   const R = $('#rows'), f = document.createDocumentFragment();
   if (DATA.LF.length) f.append(row('חדש בערוץ', DATA.LF.slice(0,20)));
   if (DATA.LV.length) f.append(row('שידורים חיים חוזרים', DATA.LV.slice(0,20)));
@@ -306,6 +311,7 @@ function render(){
   }
 }
 $('#rows').innerHTML = '<div class="row"><h2 class="sk" style="width:180px;height:24px;margin-inline:var(--pad)"></h2><div class="track">' + '<div class="card sk"></div>'.repeat(6) + '</div></div>';
+try { const c = JSON.parse(localStorage.getItem('shdata')); if (c && (c.LF||[]).length) { DATA.LF = c.LF; DATA.LV = c.LV||[]; DATA.rows = c.rows||[]; render(); } } catch(e) {}
 load(); setInterval(load, CFG.REFRESH_MIN*6e4);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 
