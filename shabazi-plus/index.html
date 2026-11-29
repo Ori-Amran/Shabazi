@@ -4,142 +4,144 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>שבזי+</title>
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#141414">
+<link rel="icon" href="https://yt3.googleusercontent.com/ytc/AIdro_kMOjDOVd9Y4gOisagCqQKD3__RgGkCb7FoIxW5lFgXxg=s64-c-k-c0x00ffffff-no-rj">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--red:#e50914;--gold:#f5c04a;--bg:#0a0a0a;--card:#181818;--mut:#b3b3b3}
+:root{--red:#e50914;--bg:#141414;--mut:#a3a3a3;--pad:4%}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
 body{background:var(--bg);color:#fff;font-family:Heebo,Arial,sans-serif;overflow-x:hidden;min-height:100vh}
-button{font:inherit;cursor:pointer;border:0;color:inherit}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
 :focus-visible{outline:2px solid #fff;outline-offset:2px}
-.wm{font-weight:900;letter-spacing:-.02em;background:linear-gradient(180deg,#ff3b3b,#b20710);-webkit-background-clip:text;background-clip:text;color:transparent}
-.wm i{font-style:normal;background:linear-gradient(180deg,#ffe08a,#e0a21f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo{font-weight:900;color:var(--red);letter-spacing:-.03em;line-height:1}
 
-/* intro */
-#intro{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;overflow:hidden;cursor:pointer;transition:opacity .8s}
+#intro{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;overflow:hidden;cursor:pointer;transition:opacity .7s}
 #intro.out{opacity:0;pointer-events:none}
-#intro .mark{position:relative;font-size:clamp(5rem,26vw,15rem);line-height:1;animation:zoom 3.4s cubic-bezier(.2,.7,.2,1) forwards;filter:drop-shadow(0 0 40px rgba(229,9,20,.55))}
-#intro .logo{position:absolute;width:clamp(90px,16vw,170px);aspect-ratio:1;border-radius:50%;top:50%;left:50%;translate:-50% -50%;opacity:0;animation:logo 3.4s ease forwards;box-shadow:0 0 60px rgba(245,192,74,.6)}
-.beam{position:absolute;top:-20%;bottom:-20%;width:6vw;left:50%;background:linear-gradient(180deg,transparent,rgba(229,9,20,.9),transparent);filter:blur(14px);opacity:0;animation:beam 3.2s ease-out forwards}
-.skip{position:absolute;bottom:26px;color:#666;font-size:.9rem}
-@keyframes zoom{0%{transform:scale(.55);opacity:0;letter-spacing:.3em}25%{opacity:1}70%{transform:scale(1);opacity:1;letter-spacing:-.02em}100%{transform:scale(7);opacity:0}}
-@keyframes logo{0%,35%{opacity:0;scale:.4}55%,70%{opacity:1;scale:1}100%{opacity:0;scale:3}}
-@keyframes beam{0%{opacity:0;transform:translateX(var(--x)) scaleY(.2)}40%{opacity:1}100%{opacity:0;transform:translateX(var(--x)) scaleY(1.2)}}
+#intro .logo{font-size:clamp(6rem,30vw,17rem);animation:zoom 2.8s cubic-bezier(.3,.6,.2,1) forwards;text-shadow:0 0 60px #e5091488}
+.ray{position:absolute;top:0;bottom:0;left:50%;width:2px;background:linear-gradient(#0000,#e50914,#0000);opacity:0;animation:ray 2.6s ease-out forwards}
+@keyframes zoom{0%{transform:scale(.6);opacity:0}20%{opacity:1}65%{transform:scale(1)}100%{transform:scale(9);opacity:0}}
+@keyframes ray{0%{opacity:0;transform:translateX(0) scaleY(.1)}35%{opacity:.9}100%{opacity:0;transform:translateX(var(--x)) scaleY(1)}}
 
-/* nav */
-nav{position:fixed;top:0;inset-inline:0;z-index:50;display:flex;align-items:center;gap:28px;padding:14px 4%;background:linear-gradient(180deg,rgba(0,0,0,.9),transparent);transition:background .3s}
-nav.solid{background:#0a0a0a}
-.brand{font-size:2rem;background-color:transparent;cursor:pointer}
-nav ul{display:flex;gap:20px;list-style:none;overflow-x:auto;scrollbar-width:none}
-nav li button{background:none;color:#e5e5e5;font-size:.95rem;padding:6px 2px;white-space:nowrap;transition:color .2s}
-nav li button:hover{color:var(--mut)}
-nav li button.on{font-weight:700;color:#fff}
-.me{margin-inline-start:auto;width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #fff3}
+nav{position:fixed;top:0;inset-inline:0;z-index:50;height:68px;display:flex;align-items:center;gap:26px;padding:0 var(--pad);background:linear-gradient(#000c,#0000);transition:background .3s}
+nav.solid{background:var(--bg)}
+.brand{font-size:2.1rem;cursor:pointer}
+nav ul{display:flex;gap:18px;list-style:none;overflow-x:auto;scrollbar-width:none}
+nav li button{font-size:.9rem;color:#e5e5e5;white-space:nowrap;transition:color .2s;padding:4px 0}
+nav li button:hover{color:var(--mut)}nav li button.on{color:#fff;font-weight:700}
+.me{margin-inline-start:auto;width:32px;height:32px;border-radius:4px;object-fit:cover}
 
-/* views */
 .view{display:none}.view.on{display:block}
-.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;padding:0 4% 9vh;background:radial-gradient(ellipse at 75% 20%,#5a0a10 0,#1a0407 45%,#0a0a0a 80%);overflow:hidden}
-.hero .bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.55;transition:opacity 1s}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 2%,transparent 55%),linear-gradient(270deg,rgba(10,10,10,.85) 0,transparent 65%)}
-.hero .big{position:absolute;inset-inline-start:6%;top:16%;width:min(38vw,380px);aspect-ratio:1;border-radius:50%;opacity:.9;box-shadow:0 0 120px rgba(229,9,20,.45);animation:float 7s ease-in-out infinite;z-index:1}
-@keyframes float{50%{translate:0 -14px}}
-.hero .txt{position:relative;z-index:2;max-width:560px}
-.badge{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.9rem;color:var(--gold);margin-bottom:10px}
-.hero h1{font-size:clamp(3rem,9vw,6.4rem);line-height:1;margin-bottom:14px}
-.hero p{font-size:clamp(1rem,1.9vw,1.3rem);color:#ddd;margin-bottom:22px;text-shadow:0 2px 8px #000}
-.btns{display:flex;gap:12px;flex-wrap:wrap}
-.b{padding:11px 26px;border-radius:6px;font-weight:700;font-size:1.05rem;display:inline-flex;gap:10px;align-items:center;transition:transform .15s,background .2s}
-.b:active{transform:scale(.97)}
-.b.w{background:#fff;color:#000}.b.w:hover{background:#ddd}
-.b.g{background:rgba(109,109,110,.7)}.b.g:hover{background:rgba(109,109,110,.45)}
-.rows{position:relative;z-index:3;margin-top:-9vh;padding-bottom:60px}
-.row{margin:0 0 34px}
-.row h2{font-size:1.25rem;font-weight:700;padding:0 4%;margin-bottom:10px}
-.track{display:flex;gap:8px;overflow-x:auto;padding:6px 4% 24px;scroll-snap-type:x proximity;scrollbar-width:none}
+.hero{position:relative;height:min(56.25vw,92vh);min-height:480px;display:flex;align-items:center;padding:0 var(--pad);background:#1c1c1c;overflow:hidden}
+.hero .bg{position:absolute;inset:0;background:center/cover no-repeat;transition:opacity 1s}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(270deg,#000b 0,#0000 60%),linear-gradient(0deg,var(--bg) 0,#0000 30%,#0000 75%,#0006)}
+.hero .txt{position:relative;z-index:2;width:min(520px,90%);padding-top:40px}
+.tag{font-weight:700;font-size:.95rem;color:#e5e5e5;margin-bottom:6px;display:flex;gap:8px;align-items:center}
+.tag b{color:var(--red);font-size:1.5rem}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.6rem);font-weight:900;line-height:1.1;margin-bottom:14px;text-shadow:0 2px 14px #0008}
+.hero p{font-size:clamp(.95rem,1.4vw,1.25rem);color:#fff;text-shadow:0 1px 6px #000;margin-bottom:20px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.b{padding:9px 24px;border-radius:4px;font-weight:700;font-size:1.1rem;display:inline-flex;gap:10px;align-items:center;transition:background .15s}
+.b.w{background:#fff;color:#000}.b.w:hover{background:#ffffffbf}
+.b.g{background:#6d6d6eb3}.b.g:hover{background:#6d6d6e66}
+.rows{position:relative;z-index:3;margin-top:-9vw;padding-bottom:40px}
+.row{margin-bottom:2.2vw;position:relative}
+.row h2{font-size:1.3rem;font-weight:700;padding:0 var(--pad);margin-bottom:8px;color:#e5e5e5}
+.track{display:flex;gap:.45vw;overflow-x:auto;padding:0 var(--pad) 30px;scrollbar-width:none;scroll-behavior:smooth}
 .track::-webkit-scrollbar{display:none}
-.card{flex:0 0 clamp(200px,22vw,300px);aspect-ratio:16/9;border-radius:6px;overflow:hidden;position:relative;background:var(--card);scroll-snap-align:start;transition:transform .25s,box-shadow .25s;cursor:pointer;text-align:start}
-.card:hover,.card:focus-visible{transform:scale(1.12);z-index:5;box-shadow:0 14px 34px #000}
+.card{flex:0 0 calc((100% - 2*var(--pad) - 4*.45vw)/5);min-width:170px;aspect-ratio:16/9;border-radius:4px;overflow:hidden;position:relative;background:#2a2a2a;cursor:pointer;transition:transform .3s .1s,box-shadow .3s .1s;text-align:start;display:block}
+.card:hover,.card:focus-visible{transform:scale(1.25);z-index:6;box-shadow:0 10px 30px #000c}
 .card img{width:100%;height:100%;object-fit:cover;display:block}
-.card .t{position:absolute;inset-inline:0;bottom:0;padding:26px 10px 8px;font-size:.85rem;font-weight:700;background:linear-gradient(0deg,#000e,transparent);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.cat{flex-basis:clamp(210px,24vw,320px);display:grid;place-content:center;gap:6px;text-align:center;padding:14px;color:#fff;border:0}
-.cat b{font-size:1.35rem}.cat span{font-size:.85rem;opacity:.85}
-.c0{background:linear-gradient(135deg,#b20710,#3b0509)}.c1{background:linear-gradient(135deg,#c97a10,#4a2a05)}.c2{background:linear-gradient(135deg,#6b1fa8,#1d0a33)}.c3{background:linear-gradient(135deg,#0f6b7a,#05222a)}
-.cat::before{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:var(--logo) center/cover;opacity:.12;inset-inline-end:-18%;bottom:-30%}
+.card .t{position:absolute;inset-inline:0;bottom:0;padding:30px 10px 8px;font-size:.8rem;font-weight:500;background:linear-gradient(#0000,#000e);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .pl{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:opacity .2s}
+.card .pl span{width:42px;height:42px;border-radius:50%;border:2px solid #fff;background:#0009;display:grid;place-items:center;font-size:1rem;padding-inline-start:3px}
+.card:hover .pl{opacity:1}
+.arr{position:absolute;top:34px;bottom:30px;width:var(--pad);min-width:34px;z-index:7;background:#000a;font-size:2rem;opacity:0;transition:opacity .2s}
+.row:hover .arr{opacity:1}.arr.l{left:0}.arr.r{right:0}
+.sk{background:linear-gradient(90deg,#222,#2c2c2c,#222);background-size:200% 100%;animation:sh 1.4s infinite}
+@keyframes sh{to{background-position:-200% 0}}
 
-/* live */
-.page{padding:110px 4% 60px;max-width:1300px;margin:auto}
-.page h1{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:6px}
-.page .sub{color:var(--mut);margin-bottom:26px}
-.radio{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;padding:28px;border-radius:14px;background:linear-gradient(135deg,#2a060a,#120305 60%,#181818);border:1px solid #ffffff14;margin-bottom:40px}
-.disc{width:150px;aspect-ratio:1;border-radius:50%;background:var(--logo) center/cover;border:4px solid #000;box-shadow:0 0 0 3px #e5091466,0 0 50px #e5091455;animation:spin 8s linear infinite;animation-play-state:paused}
+.page{padding:100px var(--pad) 50px}
+.page h1{font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:900;margin-bottom:4px}
+.sub{color:var(--mut);margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px 8px}
+.grid .card{flex:none;min-width:0}.grid .card:hover{transform:scale(1.06)}
+.frame{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#000}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+.radio{position:relative;display:grid;grid-template-columns:200px 1fr;gap:30px;align-items:center;padding:30px;border-radius:8px;background:linear-gradient(110deg,#000,#1d1d1d);margin-bottom:34px;overflow:hidden}
+.disc{width:200px;aspect-ratio:1;border-radius:50%;background:center/cover;border:6px solid #000;box-shadow:0 0 0 2px #333;animation:spin 9s linear infinite paused}
 .radio.play .disc{animation-play-state:running}
 @keyframes spin{to{transform:rotate(360deg)}}
-.live{display:inline-flex;align-items:center;gap:8px;font-weight:700;background:var(--red);padding:3px 12px;border-radius:4px;font-size:.85rem}
-.live::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1.2s infinite}
-@keyframes blink{50%{opacity:.2}}
-.radio h2{font-size:1.9rem;margin:10px 0 4px}
-.eq{display:flex;gap:3px;align-items:flex-end;height:46px;margin:14px 0}
-.eq i{flex:1;max-width:7px;height:6px;background:linear-gradient(0deg,var(--red),var(--gold));border-radius:2px}
+.live{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:.8rem;background:var(--red);padding:2px 10px;border-radius:3px}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:bl 1.2s infinite}
+@keyframes bl{50%{opacity:.25}}
+.radio h2{font-size:2rem;font-weight:900;margin:8px 0 2px}
+.nowl{color:var(--mut);font-size:.85rem;margin-top:14px}
+.now{font-size:1.4rem;font-weight:700;margin:2px 0 14px;min-height:2rem}
+.ctl{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.pp{width:52px;height:52px;border-radius:50%;background:#fff;color:#000;font-size:1.2rem;display:grid;place-items:center}
+.pp:hover{background:#ffffffbf}
+input[type=range]{accent-color:var(--red);width:130px}
+#st{color:var(--mut);font-size:.85rem}
+.eq{display:flex;gap:3px;align-items:flex-end;height:28px}
+.eq i{width:4px;height:4px;background:var(--red);border-radius:1px}
 .radio.play .eq i{animation:eq 1s ease-in-out infinite alternate}
 @keyframes eq{to{height:100%}}
-.ctl{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.pp{width:58px;height:58px;border-radius:50%;background:#fff;color:#000;font-size:1.4rem;display:grid;place-items:center;transition:transform .15s}
-.pp:hover{transform:scale(1.08)}
-input[type=range]{accent-color:var(--red);width:140px}
-#st{color:var(--mut);font-size:.9rem}
-.frame{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;box-shadow:0 20px 60px #000a;margin-bottom:34px}
-.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-h3.sec{font-size:1.3rem;margin:34px 0 14px}
+#hist{list-style:none;margin-top:16px;color:var(--mut);font-size:.88rem;display:grid;gap:4px}
+h3.sec{font-size:1.3rem;margin:32px 0 12px}
 
-/* modal */
-#modal{position:fixed;inset:0;z-index:80;background:#000d;display:none;place-items:center;padding:4%}
-#modal.on{display:grid}
-#modal .box{position:relative;width:min(1100px,100%);aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;box-shadow:0 30px 80px #000}
-#modal iframe{width:100%;height:100%;border:0}
-#x{position:absolute;top:-46px;inset-inline-end:0;background:none;font-size:2rem;line-height:1}
+#mini{position:fixed;bottom:0;inset-inline:0;z-index:60;display:none;align-items:center;gap:14px;padding:8px var(--pad);background:#000f;border-top:1px solid #333}
+#mini.on{display:flex}
+#mini img{width:38px;height:38px;border-radius:4px}
+#mini .live{font-size:.7rem}
+#mnp{flex:1;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mini button{width:36px;height:36px;border-radius:50%;background:#fff;color:#000}
 
-footer{text-align:center;color:#666;font-size:.85rem;padding:30px 4% 50px;border-top:1px solid #ffffff10}
+#modal{position:fixed;inset:0;z-index:80;background:#000b;display:none;overflow-y:auto;padding:3vw}
+#modal.on{display:block}
+#modal .box{position:relative;width:min(900px,100%);margin:0 auto;background:#181818;border-radius:8px;overflow:hidden;box-shadow:0 20px 80px #000}
+#modal .frame{border-radius:0}
+#modal .inf{padding:22px 28px 30px}
+#modal h2{font-size:1.5rem;margin-bottom:10px}
+#modal p{color:#d2d2d2;line-height:1.55;white-space:pre-line;max-height:9em;overflow:auto}
+#x{position:absolute;top:12px;inset-inline-start:12px;z-index:5;width:36px;height:36px;border-radius:50%;background:#181818;font-size:1.4rem}
+
+footer{color:#757575;font-size:.8rem;padding:40px var(--pad) 90px;max-width:980px}
 footer a{color:#999}
-@media(max-width:700px){nav{gap:12px;flex-wrap:wrap}.brand{font-size:1.6rem}.radio{grid-template-columns:1fr;text-align:center;justify-items:center}.ctl{justify-content:center}.hero .big{opacity:.35;top:10%}.eq{width:100%}}
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto}}
+@media(max-width:800px){nav{gap:14px}.brand{font-size:1.7rem}.card{flex-basis:42%}.radio{grid-template-columns:1fr;justify-items:center;text-align:center}.ctl{justify-content:center}.arr{display:none}.card:hover{transform:none}.hero{min-height:420px}.rows{margin-top:-14vw}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 </style>
 </head>
 <body>
 
-<div id="intro" role="presentation">
-  <div class="beam" style="--x:-30vw;animation-delay:.2s"></div>
-  <div class="beam" style="--x:-8vw;animation-delay:.4s"></div>
-  <div class="beam" style="--x:14vw;animation-delay:.3s"></div>
-  <div class="beam" style="--x:32vw;animation-delay:.5s"></div>
-  <div class="mark wm">שבזי<i>+</i></div>
-  <img class="logo" id="introLogo" alt="" onerror="this.remove()">
-  <span class="skip">לחצו כדי לדלג</span>
+<div id="intro">
+  <div class="ray" style="--x:-22vw"></div><div class="ray" style="--x:-8vw;animation-delay:.15s"></div>
+  <div class="ray" style="--x:9vw;animation-delay:.1s"></div><div class="ray" style="--x:24vw;animation-delay:.25s"></div>
+  <div class="logo">שבזי+</div>
 </div>
 
 <nav id="nav">
-  <div class="brand wm" data-go="home" role="link" tabindex="0">שבזי<i>+</i></div>
+  <div class="brand logo" data-go="home" role="link" tabindex="0">שבזי+</div>
   <ul>
-    <li><button class="on" data-go="home">בית</button></li>
+    <li><button class="on" data-go="home">דף הבית</button></li>
     <li><button data-go="live">שידורים חיים</button></li>
     <li><button data-go="replays">שידורים חוזרים</button></li>
     <li><button data-go="videos">סרטונים</button></li>
   </ul>
-  <img class="me" id="meLogo" alt="מורשת שבזי" onerror="this.remove()">
+  <img class="me" id="me" alt="מורשת שבזי" onerror="this.remove()">
 </nav>
 
 <main>
 <section class="view on" id="home">
   <div class="hero">
-    <div class="bg" id="heroBg"></div>
-    <img class="big" id="heroLogo" alt="" onerror="this.remove()">
+    <div class="bg" id="hbg"></div>
     <div class="txt">
-      <div class="badge">מורשת שבזי</div>
-      <h1 class="wm">שבזי<i>+</i></h1>
-      <p>המוזיקה התימנית, הרצאות ושידורים חיים. הכול במקום אחד, 24 שעות ביממה.</p>
+      <div class="tag"><b>+</b> מורשת שבזי</div>
+      <h1 id="ht">שבזי+</h1>
+      <p id="hd">המוזיקה התימנית, הרצאות ושידורים חיים. הכול במקום אחד.</p>
       <div class="btns">
-        <button class="b w" id="heroPlay">▶ נגן עכשיו</button>
+        <button class="b w" id="hp">▶ נגן</button>
         <button class="b g" data-go="live">● רדיו שבזי בשידור חי</button>
       </div>
     </div>
@@ -150,147 +152,181 @@ footer a{color:#999}
 <section class="view" id="live">
   <div class="page">
     <h1>שידורים חיים</h1>
-    <p class="sub">הקשיבו לרדיו שבזי, או צפו בשידור החי בערוץ.</p>
+    <p class="sub">האזינו לרדיו שבזי, או צפו בשידור החי של הערוץ.</p>
     <div class="radio" id="radio">
-      <div class="disc"></div>
+      <div class="disc" id="disc"></div>
       <div>
         <span class="live">שידור חי</span>
         <h2>רדיו שבזי</h2>
-        <div class="eq" id="eq"></div>
+        <div class="nowl">משודר כעת</div>
+        <div class="now" id="np">טוען...</div>
         <div class="ctl">
           <button class="pp" id="pp" aria-label="נגן או השהה">▶</button>
+          <div class="eq" id="eq"></div>
           <label>🔊 <input type="range" id="vol" min="0" max="1" step=".05" value=".9" aria-label="עוצמת קול"></label>
-          <span id="st">לחצו על הכפתור כדי להאזין</span>
+          <span id="st"></span>
         </div>
+        <ul id="hist"></ul>
       </div>
     </div>
     <h3 class="sec">שידור וידאו חי</h3>
-    <div class="frame"><iframe id="liveFrame" title="שידור חי" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+    <div class="frame"><iframe id="lf" title="שידור חי" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
   </div>
 </section>
 
-<section class="view" id="replays">
-  <div class="page">
-    <h1>שידורים חוזרים</h1>
-    <p class="sub">כל השידורים החיים של הערוץ, לצפייה בכל זמן.</p>
-    <div class="frame"><iframe data-lazy="list:LV" title="שידורים חוזרים" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
-  </div>
-</section>
-
-<section class="view" id="videos">
-  <div class="page">
-    <h1>סרטונים</h1>
-    <p class="sub">שירים, הרצאות ותוכניות מהערוץ.</p>
-    <div class="frame"><iframe data-lazy="list:LF" title="סרטונים" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
-  </div>
-</section>
+<section class="view" id="replays"><div class="page"><h1>שידורים חוזרים</h1><p class="sub">שידורים חיים שהסתיימו. מתעדכן אוטומטית.</p><div id="g-LV"></div></div></section>
+<section class="view" id="videos"><div class="page"><h1>סרטונים</h1><p class="sub">כל מה שעלה לערוץ, מהחדש לישן.</p><div id="g-LF"></div></div></section>
 </main>
 
 <footer>שבזי+ הוא אתר צפייה בתכנים מערוץ <a href="https://www.youtube.com/@shabazi" target="_blank" rel="noopener">מורשת שבזי</a> ביוטיוב. כל הזכויות שמורות לבעליהן.</footer>
 
-<div id="modal" role="dialog" aria-modal="true" aria-label="נגן">
-  <div class="box"><button id="x" aria-label="סגור">×</button><iframe id="mf" title="נגן" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
-</div>
+<div id="mini"><img id="mimg" alt=""><span class="live">שידור חי</span><span id="mnp">רדיו שבזי</span><button id="mpp" aria-label="השהה">❚❚</button></div>
 
+<div id="modal" role="dialog" aria-modal="true">
+  <div class="box"><button id="x" aria-label="סגור">×</button>
+    <div class="frame"><iframe id="mf" title="נגן" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+    <div class="inf"><h2 id="mt"></h2><p id="md"></p></div>
+  </div>
+</div>
 <audio id="au" preload="none"></audio>
 
 <script>
-/* ===== הגדרות ===== */
+/* ============ הגדרות ============ */
 const CFG = {
   CHANNEL_ID: 'UCI7tTjHT93HbkNv7eRDb4Yw',
   RADIO: 'https://stream.zeno.fm/fdvcya6ewqruv',
-  LOGO: 'https://yt3.googleusercontent.com/ytc/AIdro_kMOjDOVd9Y4gOisagCqQKD3__RgGkCb7FoIxW5lFgXxg=s800-c-k-c0x00ffffff-no-rj',
-  API_KEY: '' // אופציונלי: מפתח YouTube Data API v3. עם מפתח מתקבלות שורות עשירות, כולל שידורים חוזרים
+  ZENO_MOUNT: 'fdvcya6ewqruv',
+  LOGO: 'https://yt3.googleusercontent.com/ytc/AIdro_kMOjDOVd9Y4gOisagCqQKD3__RgGkCb7FoIxW5lFgXxg=s400-c-k-c0x00ffffff-no-rj',
+  /* מפתח YouTube Data API v3 (חינמי). עם מפתח, כל הפליליסטים של הערוץ נטענים אוטומטית, כולל חדשים */
+  API_KEY: '',
+  /* בלי מפתח: הדביקו כאן פליליסטים. הסרטונים בתוכם מתעדכנים לבד. דוגמה: {id:'PLxxxxxxxx', title:'שירים תימניים'} */
+  PLAYLISTS: [],
+  REFRESH_MIN: 10
 };
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const base = CFG.CHANNEL_ID.slice(2);
-const LIST = {ALL:'UU'+base, LF:'UULF'+base, LV:'UULV'+base, SH:'UUSH'+base};
-const embed = o => 'https://www.youtube.com/embed/' + (o.v ? o.v + '?' : 'videoseries?list=' + o.list + '&') + 'autoplay=' + (o.auto?1:0) + '&rel=0';
+const L = {ALL:'UU'+base, LF:'UULF'+base, LV:'UULV'+base};
+const thumb = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+const g = (e,t) => (e.getElementsByTagName(t)[0]||{}).textContent||'';
+const DATA = {LF:[], LV:[], rows:[]};
 
-/* לוגו */
-document.documentElement.style.setProperty('--logo', `url("${CFG.LOGO}")`);
-['introLogo','meLogo','heroLogo'].forEach(id => $('#'+id).src = CFG.LOGO);
+$('#me').src = CFG.LOGO; $('#mimg').src = CFG.LOGO; $('#disc').style.backgroundImage = `url(${CFG.LOGO})`;
 
 /* פתיח */
 const intro = $('#intro');
-const endIntro = () => { intro.classList.add('out'); setTimeout(() => intro.remove(), 900); sessionStorage.setItem('sh', 1); };
-if (sessionStorage.getItem('sh')) intro.remove(); else { setTimeout(endIntro, 3400); intro.onclick = endIntro; }
+const endIntro = () => { intro.classList.add('out'); setTimeout(() => intro.remove(), 800); sessionStorage.setItem('sh',1); };
+if (sessionStorage.getItem('sh')) intro.remove(); else { setTimeout(endIntro, 2900); intro.onclick = endIntro; }
 
 /* ניווט */
-function go(name){
-  $$('.view').forEach(v => v.classList.toggle('on', v.id === name));
-  $$('nav li button').forEach(b => b.classList.toggle('on', b.dataset.go === name));
-  $$('#'+name+' iframe[data-lazy]').forEach(f => { if(!f.src) f.src = embed({list: LIST[f.dataset.lazy.split(':')[1]]}); });
-  if (name === 'live' && !$('#liveFrame').src) $('#liveFrame').src = 'https://www.youtube.com/embed/live_stream?channel=' + CFG.CHANNEL_ID;
-  if (name !== 'live' && !$('#au').paused) {} /* הרדיו ממשיך בנגינה ברקע */
-  scrollTo(0,0); history.replaceState(null,'','#'+name);
+function go(n){
+  $$('.view').forEach(v => v.classList.toggle('on', v.id === n));
+  $$('nav li button').forEach(b => b.classList.toggle('on', b.dataset.go === n));
+  if (n === 'live' && !$('#lf').src) $('#lf').src = 'https://www.youtube.com/embed/live_stream?channel=' + CFG.CHANNEL_ID;
+  scrollTo(0,0); history.replaceState(null,'','#'+n);
 }
 document.addEventListener('click', e => { const t = e.target.closest('[data-go]'); if (t) go(t.dataset.go); });
-document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset.go) go(e.target.dataset.go); if (e.key === 'Escape') closeM(); });
-addEventListener('scroll', () => $('#nav').classList.toggle('solid', scrollY > 30), {passive:true});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeM(); if (e.key === 'Enter' && e.target.dataset.go) go(e.target.dataset.go); });
+addEventListener('scroll', () => $('#nav').classList.toggle('solid', scrollY > 40), {passive:true});
 
-/* נגן קופץ */
-function openM(o){ $('#mf').src = embed({...o, auto:1}); $('#modal').classList.add('on'); if(!$('#au').paused) toggleRadio(); }
+/* נגן */
+function openM(v){
+  $('#mf').src = `https://www.youtube.com/embed/${v.id}?autoplay=1&rel=0`;
+  $('#mt').textContent = v.title; $('#md').textContent = v.desc || '';
+  $('#modal').classList.add('on'); if (!au.paused) toggleRadio();
+}
 function closeM(){ $('#modal').classList.remove('on'); $('#mf').src = ''; }
-$('#x').onclick = closeM;
-$('#modal').onclick = e => { if (e.target.id === 'modal') closeM(); };
+$('#x').onclick = closeM; $('#modal').onclick = e => { if (e.target.id === 'modal') closeM(); };
 
-/* שורות */
-function row(title, content){
-  const s = document.createElement('div'); s.className = 'row';
-  s.innerHTML = `<h2>${title}</h2><div class="track"></div>`;
-  content.forEach(c => s.lastChild.append(c)); $('#rows').append(s);
-}
-function vcard(v){
+/* כרטיסים ושורות */
+function card(v){
   const b = document.createElement('button'); b.className = 'card';
-  b.innerHTML = `<img loading="lazy" alt=""><span class="t"></span>`;
-  b.firstChild.src = v.thumb || `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
-  b.lastChild.textContent = v.title; b.onclick = () => openM({v: v.id}); return b;
+  b.innerHTML = '<img loading="lazy" alt=""><span class="pl"><span>▶</span></span><span class="t"></span>';
+  b.firstChild.src = v.thumb || thumb(v.id); b.lastChild.textContent = v.title; b.onclick = () => openM(v); return b;
 }
-function cats(){
-  const items = [['סרטונים והרצאות','LF','כל הסרטונים'],['שידורים חוזרים','LV','שידורים חיים שהסתיימו'],['קצרים','SH','סרטונים קצרים'],['כל ההעלאות','ALL','מהחדש לישן']];
-  return items.map((c,i) => { const b = document.createElement('button'); b.className = 'card cat c'+i;
-    b.innerHTML = `<b>${c[0]}</b><span>${c[2]}</span>`; b.onclick = () => openM({list: LIST[c[1]]}); return b; });
+function row(title, items){
+  const s = document.createElement('div'); s.className = 'row';
+  s.innerHTML = `<h2></h2><button class="arr r" aria-label="הקודם">›</button><button class="arr l" aria-label="הבא">‹</button><div class="track"></div>`;
+  s.firstChild.textContent = title; const t = s.lastChild; items.forEach(v => t.append(card(v)));
+  s.querySelector('.r').onclick = () => t.scrollBy(t.clientWidth*.8, 0);
+  s.querySelector('.l').onclick = () => t.scrollBy(-t.clientWidth*.8, 0);
+  return s;
 }
 
-/* טעינת תכנים */
-async function api(list){
-  const r = await fetch(`https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=24&playlistId=${list}&key=${CFG.API_KEY}`);
-  const j = await r.json();
-  return (j.items||[]).filter(i => i.snippet.thumbnails).map(i => ({id:i.snippet.resourceId.videoId, title:i.snippet.title, thumb:(i.snippet.thumbnails.high||i.snippet.thumbnails.medium||{}).url}));
+/* שליפת נתונים */
+async function rss(list){
+  const u = encodeURIComponent('https://www.youtube.com/feeds/videos.xml?playlist_id=' + list + '&_=' + Math.floor(Date.now()/6e4));
+  for (const p of ['https://api.allorigins.win/raw?url=','https://corsproxy.io/?']) {
+    try { const r = await fetch(p+u); if (!r.ok) continue;
+      const x = new DOMParser().parseFromString(await r.text(), 'text/xml');
+      const a = [...x.querySelectorAll('entry')].map(e => ({id:g(e,'yt:videoId'), title:g(e,'title'), desc:g(e,'media:description')})).filter(v => v.id);
+      if (a.length) return a; } catch(e) {}
+  } return [];
 }
-async function rss(){
-  const u = encodeURIComponent('https://www.youtube.com/feeds/videos.xml?channel_id=' + CFG.CHANNEL_ID);
-  const r = await fetch('https://api.allorigins.win/raw?url=' + u); const x = new DOMParser().parseFromString(await r.text(), 'text/xml');
-  return [...x.querySelectorAll('entry')].map(e => ({id:e.getElementsByTagName('yt:videoId')[0].textContent, title:e.getElementsByTagName('title')[0].textContent}));
+async function apiItems(list){
+  try { const j = await (await fetch(`https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=30&playlistId=${list}&key=${CFG.API_KEY}`)).json();
+    return (j.items||[]).filter(i => i.snippet.thumbnails && i.snippet.title !== 'Private video' && i.snippet.title !== 'Deleted video')
+      .map(i => ({id:i.snippet.resourceId.videoId, title:i.snippet.title, desc:i.snippet.description})); } catch(e) { return []; }
 }
-async function init(){
-  let latest = [], lives = [];
+async function load(){
+  const K = !!CFG.API_KEY, get = K ? apiItems : rss;
+  let lists = CFG.PLAYLISTS.map(p => ({...p}));
+  if (K) { try { const j = await (await fetch(`https://www.googleapis.com/youtube/v3/playlists?part=snippet&maxResults=50&channelId=${CFG.CHANNEL_ID}&key=${CFG.API_KEY}`)).json();
+    lists = (j.items||[]).map(i => ({id:i.id, title:i.snippet.title})); } catch(e) {} }
+  let [lf, lv] = await Promise.all([get(L.LF), get(L.LV)]);
+  if (!lf.length) lf = await get(L.ALL);
+  const rows = (await Promise.all(lists.map(async p => ({title:p.title, items: await get(p.id)})))).filter(r => r.items.length);
+  if (!lf.length && !lv.length && !rows.length && DATA.LF.length) return; /* שמירה על מה שכבר מוצג */
+  DATA.LF = lf; DATA.LV = lv; DATA.rows = rows; render();
+}
+function render(){
+  const R = $('#rows'), f = document.createDocumentFragment();
+  if (DATA.LF.length) f.append(row('חדש בערוץ', DATA.LF.slice(0,20)));
+  if (DATA.LV.length) f.append(row('שידורים חיים חוזרים', DATA.LV.slice(0,20)));
+  DATA.rows.forEach(r => f.append(row(r.title, r.items)));
+  if (!f.children.length) { R.innerHTML = '<div class="page" style="padding-top:20px"><p class="sub">לא הצלחנו לטעון תכנים כרגע. נסו לרענן.</p></div>'; }
+  else R.replaceChildren(f);
+  ['LF','LV'].forEach(k => {
+    const box = $('#g-'+k);
+    if (DATA[k].length) { box.className = 'grid'; box.replaceChildren(...DATA[k].map(card)); }
+    else { box.className = 'frame'; box.innerHTML = `<iframe title="רשימת השמעה" src="https://www.youtube.com/embed/videoseries?list=${L[k]}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`; }
+  });
+  const h = DATA.LF[0] || DATA.LV[0];
+  if (h) {
+    $('#ht').textContent = h.title; $('#hd').textContent = (h.desc || '').trim().slice(0,220) || 'חדש בשבזי+';
+    $('#hp').onclick = () => openM(h);
+    const im = new Image(); im.onload = () => { $('#hbg').style.backgroundImage = `url(${im.src})`; };
+    im.onerror = () => { $('#hbg').style.backgroundImage = `url(${thumb(h.id)})`; }; im.src = `https://i.ytimg.com/vi/${h.id}/maxresdefault.jpg`;
+  }
+}
+$('#rows').innerHTML = '<div class="row"><h2 class="sk" style="width:180px;height:24px;margin-inline:var(--pad)"></h2><div class="track">' + '<div class="card sk"></div>'.repeat(6) + '</div></div>';
+load(); setInterval(load, CFG.REFRESH_MIN*6e4);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+
+/* ============ רדיו ============ */
+const au = $('#au'), radio = $('#radio'), hist = [];
+$('#eq').innerHTML = Array.from({length:16}, () => `<i style="animation-delay:-${Math.random().toFixed(2)}s;animation-duration:${(.5+Math.random()*.7).toFixed(2)}s"></i>`).join('');
+function setNP(t){
+  $('#np').textContent = t; $('#mnp').textContent = t;
+  if (hist[0] !== t) { hist.unshift(t); hist.length = Math.min(hist.length, 6); }
+  $('#hist').innerHTML = hist.slice(1).map(x => '<li></li>').join('');
+  [...$('#hist').children].forEach((li,i) => li.textContent = '⏮ ' + hist[i+1]);
+}
+function nowPlaying(){
+  $('#np').textContent = 'רדיו שבזי';
   try {
-    if (CFG.API_KEY) [latest, lives] = await Promise.all([api(LIST.LF), api(LIST.LV)]); else latest = await rss();
+    const es = new EventSource('https://api.zeno.fm/mounts/metadata/subscribe/' + CFG.ZENO_MOUNT);
+    es.onmessage = e => { try { const t = (JSON.parse(e.data).streamTitle || '').trim(); if (t) setNP(t); } catch(_) {} };
   } catch(e) {}
-  if (latest.length) {
-    row('חדש בערוץ', latest.map(vcard));
-    $('#heroBg').style.backgroundImage = `url(https://i.ytimg.com/vi/${latest[0].id}/maxresdefault.jpg)`;
-    $('#heroPlay').onclick = () => openM({v: latest[0].id});
-    $('.hero .big').style.opacity = .0;
-  } else $('#heroPlay').onclick = () => openM({list: LIST.ALL});
-  if (lives.length) row('שידורים חיים חוזרים', lives.map(vcard));
-  row('קטגוריות', cats());
 }
-init();
-
-/* רדיו */
-const au = $('#au'), radio = $('#radio'), st = $('#st');
-$('#eq').innerHTML = Array.from({length:32}, () => `<i style="animation-delay:-${(Math.random()*1).toFixed(2)}s;animation-duration:${(.5+Math.random()*.8).toFixed(2)}s"></i>`).join('');
+nowPlaying();
 function toggleRadio(){
-  if (au.paused) { au.src = CFG.RADIO; au.volume = $('#vol').value; st.textContent = 'מתחבר...'; au.play().catch(() => st.textContent = 'לא ניתן לנגן כרגע. נסו שוב'); }
+  if (au.paused) { au.src = CFG.RADIO; au.volume = $('#vol').value; $('#st').textContent = 'מתחבר...'; au.play().catch(() => $('#st').textContent = 'לא ניתן לנגן כרגע'); }
   else { au.pause(); au.removeAttribute('src'); au.load(); }
 }
-$('#pp').onclick = toggleRadio;
-au.onplaying = () => { radio.classList.add('play'); $('#pp').textContent = '❚❚'; st.textContent = 'מאזינים לרדיו שבזי'; };
-au.onpause = () => { radio.classList.remove('play'); $('#pp').textContent = '▶'; st.textContent = 'הרדיו מושהה'; };
-au.onerror = () => { if (au.getAttribute('src')) st.textContent = 'שגיאה בחיבור לשידור'; };
+$('#pp').onclick = $('#mpp').onclick = toggleRadio;
+au.onplaying = () => { radio.classList.add('play'); $('#mini').classList.add('on'); $('#pp').textContent = $('#mpp').textContent = '❚❚'; $('#st').textContent = ''; };
+au.onpause = () => { radio.classList.remove('play'); $('#mini').classList.remove('on'); $('#pp').textContent = '▶'; $('#mpp').textContent = '❚❚'; };
+au.onerror = () => { if (au.getAttribute('src')) $('#st').textContent = 'שגיאה בחיבור לשידור'; };
 $('#vol').oninput = e => au.volume = e.target.value;
 
 if (location.hash && $(location.hash)) go(location.hash.slice(1));
